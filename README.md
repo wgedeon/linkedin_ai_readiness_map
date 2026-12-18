@@ -4,7 +4,7 @@ Probabilistic systems can draft; deterministic seams decide what commits.
 This repo pairs a **24-cell Concept-to-Retire readiness matrix** (`T0`–`T3`) with the **Proposal Gate** pattern used to keep `T1` (`Bounded`) workloads out of systems of record.
 
 ## The Pattern: Bounded Proposal Gate (`T1`)
-- **No direct writes:** Models emit a typed `ProposalEnvelope` (`proposal_id`, `idempotency_key`, `target_ref`, `payload`, `provenance`).
+- **No direct writes**.
 - **Three deterministic gates:**
   1. Schema & syntax validation
   2. Domain invariants, bounds & referential integrity
