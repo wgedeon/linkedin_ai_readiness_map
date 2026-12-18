@@ -19,7 +19,7 @@ HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 
 
 def fail_crying(reason: str) -> None:
-    print(f"\n[PLANETS MISALIGNED — ABORTING] {reason}", file=sys.stderr)
+    print(f"\n[ABORTING] {reason}", file=sys.stderr)
     sys.exit(1)
 
 
@@ -105,12 +105,44 @@ def validate_contract(data: dict) -> None:
         fail_crying(f"Missing matrix coordinates: {missing}")
 
 
-def main() -> None:
-    if shutil.which("typst") is None:
-        fail_crying("'typst' CLI binary not found in PATH.")
+def compile_typst(root: Path, template: Path, output_pdf: Path, rel_data: str) -> None:
+    output_pdf.parent.mkdir(parents=True, exist_ok=True)
 
+    if shutil.which("typst") is not None:
+        cmd = [
+            "typst",
+            "compile",
+            "--root",
+            str(root),
+            "--input",
+            f"data_path={rel_data}",
+            str(template),
+            str(output_pdf),
+        ]
+        result = subprocess.run(cmd, capture_output=True, text=True)
+        if result.returncode != 0:
+            fail_crying(f"Typst CLI failed:\n{result.stderr.strip()}")
+        return
+
+    try:
+        import typst  # type: ignore[import-not-found]
+    except ImportError:
+        fail_crying("Neither 'typst' CLI in PATH nor Python 'typst' package is installed.")
+
+    try:
+        typst.compile(
+            str(template),
+            output=str(output_pdf),
+            root=str(root),
+            sys_inputs={"data_path": rel_data},
+        )
+    except Exception as exc:
+        fail_crying(f"Python typst compile failed: {exc}")
+
+
+def main() -> None:
     require_file(DATA_FILE, "JSON matrix data")
-    require_file(TEMPLATE_FILE, "Typst A3 template")
+    require_file(TEMPLATE_FILE, "Typst template")
 
     try:
         raw = DATA_FILE.read_text(encoding="utf-8")
@@ -123,29 +155,14 @@ def main() -> None:
 
     validate_contract(data)
 
-    OUTPUT_PDF.parent.mkdir(parents=True, exist_ok=True)
-    rel_data = DATA_FILE.relative_to(ROOT).as_posix()
-
-    cmd = [
-        "typst",
-        "compile",
-        "--root",
-        str(ROOT),
-        "--input",
-        f"data_path={rel_data}",
-        str(TEMPLATE_FILE),
-        str(OUTPUT_PDF),
-    ]
-
-    result = subprocess.run(cmd, capture_output=True, text=True)
-    if result.returncode != 0:
-        fail_crying(f"Typst compilation failed:\n{result.stderr.strip()}")
+    # rel_data = DATA_FILE.relative_to(ROOT).as_posix()
+    rel_data = "/" + DATA_FILE.relative_to(ROOT).as_posix()
+    compile_typst(ROOT, TEMPLATE_FILE, OUTPUT_PDF, rel_data)
 
     if not OUTPUT_PDF.is_file() or OUTPUT_PDF.stat().st_size == 0:
-        fail_crying("Typst exited 0 but output PDF is missing or empty.")
+        fail_crying("Typst succeeded but output PDF is missing or empty.")
 
-    print(f"[ALIGNED] Built A3 PDF -> {OUTPUT_PDF}")
-
+    print(f"[DONE] Built A3 PDF -> {OUTPUT_PDF}")
 
 if __name__ == "__main__":
     main()

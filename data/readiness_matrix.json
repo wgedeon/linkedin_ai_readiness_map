@@ -1,90 +1,269 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "0.2.0",
+  "title": "One Blue AI: Enterprise Readiness Map",
+  "subtitle": "Where probabilistic AI accelerates delivery—and where deterministic boundaries stay locked",
+  "author": "Walid Gédéon",
+  "date": "2026-12-18",
   "paper_format": "A3",
   "orientation": "landscape",
-  "title": "One Blue AI: Concept-to-Retire Readiness & Compliance Matrix",
-  "subtitle": "Architectural Boundaries for Probabilistic Components in Legacy Modernization",
-  "author": "Walid Gédéon",
-  "date": "2026-12-08",
   "tiers": [
     {
       "id": "TIER_0_SAFE",
-      "label": "Blue — Safe / Ready",
-      "posture": "High leverage; offline analysis, discovery, drafting, or human-reviewed augmentation.",
-      "fill_hex": "#DCEEFF",
-      "border_hex": "#2B6CB0",
-      "text_hex": "#102A43"
+      "label": "Safe (Accelerate)",
+      "posture": "Low blast radius; review still required.",
+      "fill_hex": "#E8F2FC",
+      "border_hex": "#1D6FD8",
+      "text_hex": "#0B294A"
     },
     {
       "id": "TIER_1_BOUNDED",
-      "label": "Blue-Slate — Use This Way Only",
-      "posture": "Bounded proposal engine behind strict schema validation, deterministic rules, and fallbacks.",
-      "fill_hex": "#E2E4F0",
-      "border_hex": "#5A5E82",
-      "text_hex": "#1F2235"
+      "label": "Bounded (Draft + Gate)",
+      "posture": "AI drafts inside seams; deterministic check gates output.",
+      "fill_hex": "#FDF4E3",
+      "border_hex": "#C27803",
+      "text_hex": "#4A2B00"
     },
     {
       "id": "TIER_2_FRICTION",
-      "label": "Smoking Gray — Poor Data Readiness",
-      "posture": "Fix canonical data representation and event contracts before introducing probabilistic components.",
-      "fill_hex": "#D8D2D2",
-      "border_hex": "#8B3A3A",
-      "text_hex": "#2B1E1E"
+      "label": "Friction (Strict Containment)",
+      "posture": "Scoped diffs only; high human review burden.",
+      "fill_hex": "#FCE8E6",
+      "border_hex": "#C5221F",
+      "text_hex": "#5B0E0D"
     },
     {
       "id": "TIER_3_NO_GO",
-      "label": "50 Shades of No — Do Not Go There",
-      "posture": "Keep strictly deterministic; no autonomous live state mutations, ledgers, or compliance commits.",
-      "fill_hex": "#2B2627",
-      "border_hex": "#C53030",
-      "text_hex": "#F7FAFC"
+      "label": "No-Go (Deterministic Only)",
+      "posture": "Zero probabilistic authority over contracts or state.",
+      "fill_hex": "#1B222C",
+      "border_hex": "#475569",
+      "text_hex": "#F8FAFC"
     }
   ],
   "axes": {
     "lifecycle_phases": [
-      { "id": "01_ideation_impact", "name": "01. Ideation & Impact Analysis", "stage": "Design time" },
-      { "id": "02_build_integrate", "name": "02. Build & Integration", "stage": "Design & build" },
-      { "id": "03_test_rollout", "name": "03. Controlled Delivery & Experimentation", "stage": "Delivery & test" },
-      { "id": "04_analyze_results", "name": "04. Telemetry & Outcome Analysis", "stage": "Analytics" },
-      { "id": "05_operate_govern", "name": "05. Operate & Govern", "stage": "Live runtime" },
-      { "id": "06_deprecate_retire", "name": "06. Deprecate & Retire", "stage": "Decommissioning" }
+      {
+        "id": "01_ideation",
+        "name": "01. Ideation & Impact",
+        "stage": "Concept"
+      },
+      {
+        "id": "02_build",
+        "name": "02. Build & Integration",
+        "stage": "Development"
+      },
+      {
+        "id": "03_rollout",
+        "name": "03. Rollout & Cutover",
+        "stage": "Production"
+      },
+      {
+        "id": "04_telemetry",
+        "name": "04. Telemetry & Audit",
+        "stage": "Utilization"
+      },
+      {
+        "id": "05_operate",
+        "name": "05. Operate & Govern",
+        "stage": "Support"
+      },
+      {
+        "id": "06_retire",
+        "name": "06. Deprecate & Retire",
+        "stage": "Retirement"
+      }
     ],
     "value_perspectives": [
-      { "id": "kyc", "name": "Know Your Customer (KYC)", "focus": "Customer intelligence & signals" },
-      { "id": "kyb", "name": "Know Your Business (KYB)", "focus": "Internal dependencies & data health" },
-      { "id": "optimize_ux", "name": "Optimize Customer Interaction", "focus": "Front-office flows & UX" },
-      { "id": "optimize_ops", "name": "Optimize Business Operations", "focus": "Back-office spine & state" }
+      {
+        "id": "knowledge_discovery",
+        "name": "Knowledge & Discovery",
+        "focus": "Docs, specs, retrieval, log synthesis"
+      },
+      {
+        "id": "proposals_triage",
+        "name": "Proposals & Triage",
+        "focus": "Schema-to-API drafts, test analysis, options"
+      },
+      {
+        "id": "assisted_interaction",
+        "name": "Assisted Interaction",
+        "focus": "IDE copilots, code completion, UI helpers"
+      },
+      {
+        "id": "deterministic_spine",
+        "name": "Deterministic Spine",
+        "focus": "Contracts, architecture, CI/CD, state mutation"
+      }
     ]
   },
   "cells": [
-    { "phase_id": "01_ideation_impact", "perspective_id": "kyc", "tier_id": "TIER_0_SAFE", "summary": "Cluster unstructured customer feedback and support logs offline.", "contract": "Anonymized read-only corpus; human review." },
-    { "phase_id": "01_ideation_impact", "perspective_id": "kyb", "tier_id": "TIER_0_SAFE", "summary": "Map legacy DDL, interface specs, and dependency blast radius.", "contract": "Static schema & repo snapshots; zero prod access." },
-    { "phase_id": "01_ideation_impact", "perspective_id": "optimize_ux", "tier_id": "TIER_0_SAFE", "summary": "Draft journey edge cases and prototype interaction flows.", "contract": "Design-time wireframes; UX sign-off required." },
-    { "phase_id": "01_ideation_impact", "perspective_id": "optimize_ops", "tier_id": "TIER_0_SAFE", "summary": "Extract candidate business rules from legacy codebases.", "contract": "Verified against SME & test suite before adoption." },
-
-    { "phase_id": "02_build_integrate", "perspective_id": "kyc", "tier_id": "TIER_1_BOUNDED", "summary": "Generate synthetic customer edge-case fixtures for staging.", "contract": "Strict JSON Schema / Protobuf fixture validation." },
-    { "phase_id": "02_build_integrate", "perspective_id": "kyb", "tier_id": "TIER_1_BOUNDED", "summary": "Propose field mappings between legacy and canonical models.", "contract": "Deterministic mapping tests; human PR merge." },
-    { "phase_id": "02_build_integrate", "perspective_id": "optimize_ux", "tier_id": "TIER_0_SAFE", "summary": "Scaffold UI components and localization drafts.", "contract": "Standard CI build, lint, and accessibility gates." },
-    { "phase_id": "02_build_integrate", "perspective_id": "optimize_ops", "tier_id": "TIER_1_BOUNDED", "summary": "Generate unit/integration tests for deterministic pipelines.", "contract": "Must pass deterministic assertions; no auto-merge." },
-
-    { "phase_id": "03_test_rollout", "perspective_id": "kyc", "tier_id": "TIER_1_BOUNDED", "summary": "Shadow-score cohort segments against baseline rules.", "contract": "Read-only shadow mode; zero user-facing mutation." },
-    { "phase_id": "03_test_rollout", "perspective_id": "kyb", "tier_id": "TIER_1_BOUNDED", "summary": "Detect schema drift and payload anomalies in staging replays.", "contract": "Alert-only telemetry; deterministic diff check." },
-    { "phase_id": "03_test_rollout", "perspective_id": "optimize_ux", "tier_id": "TIER_1_BOUNDED", "summary": "A/B test assisted search or intent routing on canary slice.", "contract": "Hard timeout, circuit breaker, deterministic fallback." },
-    { "phase_id": "03_test_rollout", "perspective_id": "optimize_ops", "tier_id": "TIER_2_FRICTION", "summary": "Replay messy operational queues through probabilistic parsers.", "contract": "Blocked until canonical event envelope is enforced." },
-
-    { "phase_id": "04_analyze_results", "perspective_id": "kyc", "tier_id": "TIER_0_SAFE", "summary": "Synthesize cohort churn drivers and post-release telemetry.", "contract": "Aggregated warehouse views; cited query lineage." },
-    { "phase_id": "04_analyze_results", "perspective_id": "kyb", "tier_id": "TIER_0_SAFE", "summary": "Correlate incident logs and latency spikes across services.", "contract": "Read-only observability store; human triage." },
-    { "phase_id": "04_analyze_results", "perspective_id": "optimize_ux", "tier_id": "TIER_0_SAFE", "summary": "Summarize funnel drop-offs and session friction patterns.", "contract": "Offline batch analytics; no live session control." },
-    { "phase_id": "04_analyze_results", "perspective_id": "optimize_ops", "tier_id": "TIER_1_BOUNDED", "summary": "Flag SLA anomalies and reconciliation variance candidates.", "contract": "Advisory queue only; deterministic ledger rules." },
-
-    { "phase_id": "05_operate_govern", "perspective_id": "kyc", "tier_id": "TIER_2_FRICTION", "summary": "Real-time profile enrichment across conflicting legacy IDs.", "contract": "Unify master customer identity before live scoring." },
-    { "phase_id": "05_operate_govern", "perspective_id": "kyb", "tier_id": "TIER_3_NO_GO", "summary": "Autonomous policy, access, or regulatory compliance rulings.", "contract": "Strictly deterministic policy engine & audit log." },
-    { "phase_id": "05_operate_govern", "perspective_id": "optimize_ux", "tier_id": "TIER_1_BOUNDED", "summary": "Bounded front-office assistant proposing structured actions.", "contract": "Proposal-gate validator + explicit user confirmation." },
-    { "phase_id": "05_operate_govern", "perspective_id": "optimize_ops", "tier_id": "TIER_3_NO_GO", "summary": "Autonomous live state transitions, billing, or ledger commits.", "contract": "ACID deterministic state machine only. No AI in loop." },
-
-    { "phase_id": "06_deprecate_retire", "perspective_id": "kyc", "tier_id": "TIER_1_BOUNDED", "summary": "Identify orphaned customer segments and legacy feed consumers.", "contract": "Verified against traffic logs before cutover." },
-    { "phase_id": "06_deprecate_retire", "perspective_id": "kyb", "tier_id": "TIER_0_SAFE", "summary": "Inventory dead tables, unused endpoints, and archival scope.", "contract": "Static + runtime call-graph verification." },
-    { "phase_id": "06_deprecate_retire", "perspective_id": "optimize_ux", "tier_id": "TIER_0_SAFE", "summary": "Draft deprecation notices and migration guides for integrators.", "contract": "Human-approved release communication." },
-    { "phase_id": "06_deprecate_retire", "perspective_id": "optimize_ops", "tier_id": "TIER_2_FRICTION", "summary": "Automated archive purging or record retention classification.", "contract": "Deterministic retention rules; legal hold lock." }
+    {
+      "perspective_id": "knowledge_discovery",
+      "phase_id": "01_ideation",
+      "tier_id": "TIER_0_SAFE",
+      "summary": "Synthesize briefs, prior art, and option maps.",
+      "contract": "Human owns thesis & scope."
+    },
+    {
+      "perspective_id": "knowledge_discovery",
+      "phase_id": "02_build",
+      "tier_id": "TIER_0_SAFE",
+      "summary": "Draft internal docs and runbooks from working code.",
+      "contract": "Mandatory human review before merge."
+    },
+    {
+      "perspective_id": "knowledge_discovery",
+      "phase_id": "03_rollout",
+      "tier_id": "TIER_1_BOUNDED",
+      "summary": "Generate release notes and stakeholder summaries.",
+      "contract": "Diff verified against actual change list."
+    },
+    {
+      "perspective_id": "knowledge_discovery",
+      "phase_id": "04_telemetry",
+      "tier_id": "TIER_1_BOUNDED",
+      "summary": "Cluster live logs and summarize incidents (read-only).",
+      "contract": "Source log links cited; no auto-remediation."
+    },
+    {
+      "perspective_id": "knowledge_discovery",
+      "phase_id": "05_operate",
+      "tier_id": "TIER_1_BOUNDED",
+      "summary": "Query knowledge bases for ticket context and patterns.",
+      "contract": "Read-only access; no unverified user answers."
+    },
+    {
+      "perspective_id": "knowledge_discovery",
+      "phase_id": "06_retire",
+      "tier_id": "TIER_0_SAFE",
+      "summary": "Summarize legacy dependencies and archival notes.",
+      "contract": "Owner sign-off on retained knowledge."
+    },
+    {
+      "perspective_id": "proposals_triage",
+      "phase_id": "01_ideation",
+      "tier_id": "TIER_0_SAFE",
+      "summary": "Expand edge cases, threat models, and editorial drafts.",
+      "contract": "Human selects and edits; no copy-paste."
+    },
+    {
+      "perspective_id": "proposals_triage",
+      "phase_id": "02_build",
+      "tier_id": "TIER_1_BOUNDED",
+      "summary": "Draft API stubs or boilerplate behind a frozen spec.",
+      "contract": "OpenAPI/schema diff + backwards-compat check."
+    },
+    {
+      "perspective_id": "proposals_triage",
+      "phase_id": "03_rollout",
+      "tier_id": "TIER_2_FRICTION",
+      "summary": "Analyze test results and flag regression candidates.",
+      "contract": "Deterministic CI pass/fail remains sole authority."
+    },
+    {
+      "perspective_id": "proposals_triage",
+      "phase_id": "04_telemetry",
+      "tier_id": "TIER_1_BOUNDED",
+      "summary": "Triage alerts and propose probable root causes.",
+      "contract": "Engineer validates hypotheses before acting."
+    },
+    {
+      "perspective_id": "proposals_triage",
+      "phase_id": "05_operate",
+      "tier_id": "TIER_2_FRICTION",
+      "summary": "Draft incident postmortems and change requests.",
+      "contract": "Fact-checked against timestamps and audit logs."
+    },
+    {
+      "perspective_id": "proposals_triage",
+      "phase_id": "06_retire",
+      "tier_id": "TIER_1_BOUNDED",
+      "summary": "Propose migration paths and consumer impact lists.",
+      "contract": "Downstream owners approve deprecation window."
+    },
+    {
+      "perspective_id": "assisted_interaction",
+      "phase_id": "01_ideation",
+      "tier_id": "TIER_1_BOUNDED",
+      "summary": "Prototype throwaway UIs and local creative apps.",
+      "contract": "Explicit I/O seams; isolated from prod repos."
+    },
+    {
+      "perspective_id": "assisted_interaction",
+      "phase_id": "02_build",
+      "tier_id": "TIER_2_FRICTION",
+      "summary": "Scoped code completion inside locked diffs.",
+      "contract": "Linter, typecheck, tests green; auto-reject refactors."
+    },
+    {
+      "perspective_id": "assisted_interaction",
+      "phase_id": "03_rollout",
+      "tier_id": "TIER_2_FRICTION",
+      "summary": "Assist operators with runbook lookup during cutover.",
+      "contract": "Human executes every command manually."
+    },
+    {
+      "perspective_id": "assisted_interaction",
+      "phase_id": "04_telemetry",
+      "tier_id": "TIER_1_BOUNDED",
+      "summary": "Interactive log/query assistants for on-call engineers.",
+      "contract": "Read-only queries with execution cost caps."
+    },
+    {
+      "perspective_id": "assisted_interaction",
+      "phase_id": "05_operate",
+      "tier_id": "TIER_2_FRICTION",
+      "summary": "Assisted customer/ops reply drafting.",
+      "contract": "Human review and send; no autonomous responses."
+    },
+    {
+      "perspective_id": "assisted_interaction",
+      "phase_id": "06_retire",
+      "tier_id": "TIER_2_FRICTION",
+      "summary": "Assist refactoring out dead callers and feature flags.",
+      "contract": "Targeted diff only + full regression suite green."
+    },
+    {
+      "perspective_id": "deterministic_spine",
+      "phase_id": "01_ideation",
+      "tier_id": "TIER_3_NO_GO",
+      "summary": "Do not delegate architectural ownership or SLAs.",
+      "contract": "Named architect signs off on boundaries."
+    },
+    {
+      "perspective_id": "deterministic_spine",
+      "phase_id": "02_build",
+      "tier_id": "TIER_3_NO_GO",
+      "summary": "Never redefine public APIs or rewrite working modules.",
+      "contract": "Spec-first contract lock + deterministic build."
+    },
+    {
+      "perspective_id": "deterministic_spine",
+      "phase_id": "03_rollout",
+      "tier_id": "TIER_3_NO_GO",
+      "summary": "No AI-driven deploys, canary promotions, or rollbacks.",
+      "contract": "Scripted pipelines with manual go/no-go."
+    },
+    {
+      "perspective_id": "deterministic_spine",
+      "phase_id": "04_telemetry",
+      "tier_id": "TIER_3_NO_GO",
+      "summary": "No probabilistic edits to audit trails or test assertions.",
+      "contract": "Immutable logs and locked test suites."
+    },
+    {
+      "perspective_id": "deterministic_spine",
+      "phase_id": "05_operate",
+      "tier_id": "TIER_3_NO_GO",
+      "summary": "No autonomous mutations to state, auth, billing, or ledgers.",
+      "contract": "Deterministic code + RBAC + tested rollback."
+    },
+    {
+      "perspective_id": "deterministic_spine",
+      "phase_id": "06_retire",
+      "tier_id": "TIER_3_NO_GO",
+      "summary": "No automated decommissioning or data deletion.",
+      "contract": "Verified backup, retention policy, formal sign-off."
+    }
   ]
 }
